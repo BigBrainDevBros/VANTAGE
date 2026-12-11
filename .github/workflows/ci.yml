@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Preflight And Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set Up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Validate YAML Files
+        run: |
+          ruby -ryaml -e '
+            Dir.glob(".github/**/*.{yml,yaml}").each do |f|
+              YAML.safe_load(File.read(f))
+              puts "Validated: #{f}"
+            end
+          '
+
+      - name: Run Repository Compliance Check
+        run: python3 scripts/check-repository.py
+
+      - name: Run Offline Smoke Test
+        run: node scripts/smoke-test.mjs

@@ -134,9 +134,10 @@ def check_files(fix):
         folded.setdefault(name.casefold(), []).append(name)
 
     problems = [f"missing required file: {name}" for name in sorted(REQUIRED - tracked.keys())]
+    exempt_uppercase = {"CNAME", "AGENTS.md", ".github/CODEOWNERS"}
     for path in sorted(tracked):
         name = path.removeprefix(".github/ISSUE_TEMPLATE/")
-        if any(not re.fullmatch(r"[a-z0-9._-]+", part) for part in name.split("/")):
+        if path not in exempt_uppercase and any(not re.fullmatch(r"[a-z0-9._-]+", part) for part in name.split("/")):
             problems.append(f"{path}: use lowercase path components")
         if len(folded[path.casefold()]) > 1:
             problems.append(f"{path}: tracked paths collide on case-insensitive filesystems")
