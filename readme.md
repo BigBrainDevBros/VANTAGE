@@ -10,6 +10,8 @@
 
 [简体中文](readme.zh-cn.md) · [Contributor Guide](contributing.md) · [Play Online](https://bigbraindevbros.github.io/VANTAGE/) · [Changelog](changelog.md) · [Security Policy](security.md) · [License Notices](license) · [Credits](credits.md)
 
+[AMFI World](https://amfi-disable.github.io/) · [AMFI Arcade](https://amfi-disable.github.io/#arcade)
+
 </div>
 
 ## Key Features
