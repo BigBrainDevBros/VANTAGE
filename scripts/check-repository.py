@@ -9,7 +9,6 @@ import subprocess
 import sys
 from urllib.parse import quote, unquote, urlsplit
 
-
 SUBJECT = re.compile(r"[a-z]+: [a-z0-9]+ [a-z0-9]+ [a-z0-9]+")
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.+)")
@@ -24,10 +23,8 @@ REQUIRED = {
     ".github/ISSUE_TEMPLATE/bug_report.md", ".github/pull_request_template.md",
 }
 
-
 def git(*args):
     return subprocess.check_output(["git", *args])
-
 
 def check_markdown(path, paths, folded, fix):
     original = Path(path).read_bytes()
@@ -118,7 +115,6 @@ def check_markdown(path, paths, folded, fix):
         Path(path).write_bytes(updated.encode("utf-8"))
     return problems
 
-
 def check_files(fix):
     entries = git("ls-files", "--stage", "-z").split(b"\0")
     tracked = {}
@@ -152,7 +148,6 @@ def check_files(fix):
             problems.append(f"{path}: {error}")
     return problems
 
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fix", action="store_true", help="repair safe Markdown issues")
@@ -168,10 +163,8 @@ def main():
             if not SUBJECT.fullmatch(subject):
                 problems.append(f"{sha}: invalid commit subject: {subject}")
     for problem in problems:
-        # Keep contributor text from being interpreted as a workflow command.
         print(f"Compliance: {problem}", file=sys.stderr)
     return bool(problems) and not args.fix
-
 
 if __name__ == "__main__":
     sys.exit(main())

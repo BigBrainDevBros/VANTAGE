@@ -1,20 +1,19 @@
 #!/usr/bin/env node
-/**
- * Zero-dependency offline smoke test for VANTAGE's single-file entrypoint (index.html).
- * Validates HTML structure, parses all inline <script> blocks with Node's vm.Script,
- * and checks that offline single-file invariants remain intact.
- */
+/** @module scripts/smoke-test.mjs — Smoke Test module. */
+
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
+// --- Constants & State ---
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const indexPath = path.join(root, 'index.html');
 
 const errors = [];
 
+// --- Module Execution ---
 if (!fs.existsSync(indexPath)) {
   errors.push('Missing index.html entrypoint');
 } else {
