@@ -288,7 +288,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   #lobby .go[disabled]{background:#2a3340;color:#6b7a88;cursor:default}
   #lobby .code{font-size:44px;letter-spacing:.34em;color:#ffb01f;font-weight:800;
     background:#0c1116;border:1px solid #26313d;border-radius:8px;padding:8px 26px 8px 34px;user-select:all}
-  #lobby-joinrow{display:flex;gap:8px;align-items:center}
+  #lobby-joinrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;max-width:92vw}
+  @media (max-width:480px),(pointer:coarse){
+    #lobby-joinrow :is(input,button),#lobby .go{min-height:44px}
+    #lobby .code{font-size:clamp(22px,8vw,36px);letter-spacing:.18em;padding:8px 12px}
+  }
   #lobby-joinrow input{width:120px;padding:9px 12px;background:#0c1116;border:1px solid #26313d;
     border-radius:5px;color:#f2ede1;font-size:18px;letter-spacing:.2em;text-align:center;text-transform:uppercase}
   #lobby-joinrow input::placeholder{color:#4b5b6b;letter-spacing:.05em;font-size:13px}
